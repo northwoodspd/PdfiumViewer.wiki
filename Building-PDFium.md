@@ -1,6 +1,13 @@
 Because these build instructions depend heavily on Google's build system, they are likely to change with each version.
 
-The Pdfium project has instructions on how to get a build system up and running. These are located [here](https://pdfium.googlesource.com/pdfium/). Follow those steps until you get to the `gn args <directory>` step (but don't run that command yet, switch back to these instructions). The Pdfium project by default does not provide a shared library build script. This, and that we need to make a few additions to the project, requires you to make changes to their build script.
+The Pdfium project has instructions on how to get a build system up and running. These are located [here](https://pdfium.googlesource.com/pdfium/). Follow those steps until you get to the `gn args <directory>` step (but don't run that command yet, switch back to these instructions). 
+
+Pull our fork of [pdfium-binaries](https://github.com/northwoodspd/pdfium-binaries). Using a VS Dev command prompt, run `build.bat`. It will pull down the Google repo for pdfium, do some setup, and then build it. You should end up with a zip file that looks very much like a nuget package. The pdfium.dll should be in there. It will be a 32-bit build, even though the default is 64-bit. This can be changed in the args.gn file if 64-bit is needed. Copy the pdfium.dll into the Libraries folder in this repo. After committing that, the TeamCity build will push out a nuget package to Artifactory. Update Pilot to use that updated package and you're good to go.
+
+***
+
+### These instructions no longer apply, however they do describe what is needed so I'm leaving them here in case it helps with troubleshooting.
+The Pdfium project by default does not provide a shared library build script. This, and that we need to make a few additions to the project, requires you to make changes to their build script.
 
 After you've followed the instructions until the `gn args <directory>` command, make the following changes in the Pdfium repo (not this one): 
 
